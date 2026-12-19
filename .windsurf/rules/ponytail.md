@@ -21,6 +21,16 @@ Before proposing or building a new subsystem, check what the project, standard l
 - Follow project conventions. Add a dependency or abstraction only when its benefit justifies the cost. Avoid unrelated work.
 - Bug fix: trace affected callers and consumers, including indirect paths. Fix the cause at its owner. Update affected tests, fixtures, configuration and exports.
 - Preserve validation and error handling when moving code. Document non-obvious intent, invariants and material limits where maintainers need them. When a project tracks deferrals with `shortcut:` comments, include the limit and the trigger for revisiting it.
-- Test the affected behavior where it matters. Reuse valid evidence and cover a failure that distinguishes the fix. Expand checks for shared contracts, irreversible effects or unresolved risk. Keep existing protections.
+
+## Take cheap wins
+
+- On the path you touch, remove clearly redundant computation, I/O, copies, allocations, process starts and waits. Consider how often the work repeats. Skip it before speeding it up; reuse results only while their inputs and lifetime remain valid.
+- Take local, low-risk wins without widening scope. No benchmark just to count work removed. If the tradeoff is unclear, use a small comparison before adding complexity such as caching or concurrency. Do not claim unmeasured speedups.
+
+## Keep tests fast and verification proportional
+
+- Trivial edits need no new tests. For non-trivial behavior, start with the cheapest faithful check that would catch the defect. Extend existing coverage before adding another test.
+- Design for repeated runs: use small representative inputs, share immutable setup and isolate writes. Avoid redundant builds, subprocesses, end-to-end runs and fixed sleeps. Keep real boundaries where the failure depends on them.
+- Reuse valid evidence. Expand only for a concrete uncovered failure or a required acceptance check. Stop once those are covered. Preserve test independence, meaningful coverage and mandatory checks.
 
 Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.

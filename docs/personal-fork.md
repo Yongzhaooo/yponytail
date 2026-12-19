@@ -5,7 +5,7 @@ Source: https://github.com/Yongzhaooo/yponytail (branch `personal/v5`)
 Upstream: https://github.com/DietrichGebert/ponytail
 
 Baseline: upstream `2961b52` (v5.2.0), reviewed through `09c434ab73ca43761c5d8b0c5d341926c2fba710`
-plus the v5.4.0 picks below. Personal version: `1.0.1`, numbered independently of upstream.
+plus the v5.4.0 picks below. Personal version: `1.0.2`, numbered independently of upstream.
 The MIT license and upstream author attribution are retained. The previous
 4.9.0-based branch `codex/conditional-simplification` is kept for history.
 
@@ -49,6 +49,8 @@ Cursor; statusline copy that survives plugin updates; the SessionStart
 codebase map (`PONYTAIL_MAP=0` disables it); hook, OpenCode and uninstall fixes.
 
 ## Personal changes
+
+The shared rules treat recurring test cost as part of implementation quality. For example, test a parser on small inputs in process, but keep a real launch for CLI argument handling. Reuse a read-only template, not one writable directory across tests. Review and audit distinguish avoidable work from measured delays. No extra hooks, timing gates or background processes.
 
 Before designing a new subsystem, the existing hooks now ask the agent to check reuse. For example, check whether a dictation plugin can wait for confirmation even with one result before proposing a new recorder. If it commits immediately, investigate a pre-commit integration point, not just a notification after insertion. A typo fix needs no survey. This changes the shared instructions, not hook permissions or network access.
 

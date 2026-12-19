@@ -38,8 +38,11 @@ This is a report the user asked for, so give it in full.
 4. **Missing test:** risky new logic (a branch, a parser, money, security,
    data writes, a bug fix) with no test that fails when it breaks. One good
    test, not coverage.
-5. **Speed:** big slowdowns are problems. Small wins (work repeated in a hot
-   loop) are suggestions; some software counts every millisecond.
+5. **Speed:** check recurring costs in production and tests. Point to the
+   repeated work and its frequency, such as a full build per parser case.
+   Prefer the cheapest check that still catches the failure. Keep real startup
+   tests and independent state where needed. Report demonstrated slowdowns;
+   small wins are suggestions. Do not infer elapsed time from call counts.
 6. **Lean:** code that should not exist or should be smaller.
    - delete: dead code, unused options, speculative features
    - reuse: the repo already has this helper (name the path)
